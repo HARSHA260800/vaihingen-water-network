@@ -1,2 +1,48 @@
-# vaihingen-water-network
-Synthetic drinking-water network of Stuttgart-Vaihingen: EPANET hydraulics, water age, PFAS scenarios and SQL analysis (portfolio project)
+# Vaihingen drinking-water network: hydraulics, water age, PFAS scenarios and SQL
+
+Portfolio project for an entry-level role in drinking water supply and treatment. Synthetic distribution network on the public street grid of Stuttgart-Vaihingen (about 20,000 residents).
+
+**Important:** the network layout is synthetic (the real layout is not public), the PFAS source is a hypothetical scenario, the model is not calibrated, pipes are straight lines between nodes and supply is continuous.
+
+## Tools
+QGIS 3.44 (data preparation), EPANET 2.2 (hydraulics, water age, quality), Python/WNTR (checks), SQLite (data analysis).
+
+## Data
+- OpenStreetMap basemap (c) OpenStreetMap contributors
+- LGL-BW DGM1 1 m terrain model (elevations)
+- Zensus 2022 100 m population grid (demand allocation)
+- CRS: EPSG:25832
+
+## Model summary
+| Item | Value |
+|---|---|
+| Junctions / pipes | 25 / 34 (14,162 m) |
+| Demand | 150 L per person and day, peak-day factor 1.5, 190 m3/h |
+| Head loss | Hazen-Williams, C = 130 |
+| Source | Reservoir node R1, fixed head 493 m |
+| Design targets | 25-60 m pressure, 0.5-1.5 m/s (project targets, not quoted limits) |
+
+## Key findings
+- One pressure zone cannot meet the 25-60 m window: the elevation range is 34.8 m, plus 1-2 m of peak head loss. J16 exceeds 60 m at night by about 1.3 m. A PRV for the low south zone is an option.
+- Maximum water age is 12.1 h at J1 (EPANET). The dead ends are J18 and J22.
+
+## SQL part
+Files in `sql/`: `schema.sql`, `data.sql`, `queries.sql`. Tables: nodes, pipes, water_age, design_iterations. 12 queries covering aggregation, joins, a CTE and a window function.
+
+```
+sqlite3 vaihingen.db < sql/schema.sql
+sqlite3 vaihingen.db < sql/data.sql
+sqlite3 vaihingen.db < sql/queries.sql
+```
+
+`data/nodes.csv` and `data/pipes.csv` are the QGIS exports (pipes.csv holds the first-version diameters; `sql/data.sql` also contains the resized second-version diameters).
+
+## Status
+- Done: data preparation, hydraulic design iterations, water age, SQL database.
+- In progress: PFAS scenarios (A1, A2, B), treatment sizing (GAC, ion exchange, NF/RO), project report, EPANET files and WNTR script.
+
+## Standards
+DVGW W 400-1 (planning) and W 405 (firefighting water) used as references. Design pressures are project targets, not quoted limits.
+
+## Author
+Harsha Vardhan P G, M.Sc. Water Resource Engineering and Management.
