@@ -26,6 +26,9 @@ QGIS 3.44 (data preparation), EPANET 2.2 (hydraulics, water age, quality), Pytho
 - One pressure zone cannot meet the 25-60 m window: the elevation range is 34.8 m, plus 1-2 m of peak head loss. J16 exceeds 60 m at night by about 1.3 m. A PRV for the low south zone is an option.
 - Maximum water age is 12.1 h at J1 (EPANET). The dead ends are J18 and J22.
 
+## Why a head of 493 m
+I set the reservoir head to 493 m so that night pressures (02:00) come down while the 07:00 peak still meets the 25 m minimum. At 495 m, J16 reached 63.3 m and J21 60.2 m at night. At 493 m only J16 remains above 60 m (about 61.3 m), and the lowest peak pressure is J24 at about 25.7 m. Lowering the head further would push J24 below 25 m, so 493 m is the compromise a single pressure zone allows.
+
 ## SQL part
 Files in `sql/`: `schema.sql`, `data.sql`, `queries.sql`. Tables: nodes, pipes, water_age, design_iterations. 12 queries covering aggregation, joins, a CTE and a window function.
 
