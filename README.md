@@ -1,4 +1,3 @@
-```markdown
 # Vaihingen drinking-water network: hydraulics, water age, PFAS scenarios, treatment sizing and SQL
 
 Portfolio project for an entry-level role in drinking water supply and treatment.
@@ -296,4 +295,3 @@ The network design, modelling in EPANET and QGIS, design iterations and choice o
 
 Harsha Vardhan P G  
 M.Sc. Water Resource Engineering and Management
-```
